@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счет на оплату</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .invoice {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+        .company-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .invoice-title {
+            font-size: 20px;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+        .invoice-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .info-block {
+            flex: 1;
+            margin: 0 10px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            color: #34495e;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .items-table th,
+        .items-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .items-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .items-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .total-section {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .total-amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice">
+        <div class="header">
+            <div class="company-name">РОГА И КОПЫТА</div>
+            <div class="invoice-title">СЧЕТ НА ОПЛАТУ</div>
+        </div>
+        
+        <div class="invoice-info">
+            <div class="info-block">
+                <div class="info-label">Поставщик:</div>
+                <div class="info-value">ООО "Рога и копыта"<br>
+                ИНН: 1234567890<br>
+                Адрес: г. Москва, ул. Примерная, д. 1</div>
+            </div>
+            <div class="info-block">
+                <div class="info-label">Покупатель:</div>
+                <div class="info-value">{{ client_name }}<br>
+                {{ client_address }}</div>
+            </div>
+        </div>
+        
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Наименование товара</th>
+                    <th>Цена за ед.</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>{{ product }}</td>
+                    <td>{{ price }} руб.</td>
+                    <td>{{ qty }} шт.</td>
+                    <td>{{ total }} руб.</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="total-section">
+            <div class="total-amount">Итого к оплате: {{ total }} руб.</div>
+        </div>
+        
+        <div class="footer">
+            <p>Спасибо за ваш заказ!</p>
+            <p>ООО "Рога и копыта" | Тел: +7 (495) 123-45-67 | Email: info@rogaikopyta.ru</p>
+        </div>
+    </div>
+</body>
+</html>

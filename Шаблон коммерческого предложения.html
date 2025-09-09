@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коммерческое предложение</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .proposal {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+        }
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .proposal-title {
+            font-size: 22px;
+            color: #3498db;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .greeting {
+            font-size: 16px;
+            color: #34495e;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .offer-section {
+            background-color: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .product-card {
+            background-color: white;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .product-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .detail-item {
+            flex: 1;
+            margin: 0 10px;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .detail-value {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .price-highlight {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .total-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .benefits {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .benefits ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .benefits li {
+            padding: 8px 0;
+            color: #34495e;
+            position: relative;
+            padding-left: 25px;
+        }
+        .benefits li:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .contact-section {
+            background-color: #3498db;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .contact-info {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="proposal">
+        <div class="header">
+            <div class="company-name">РОГА И КОПЫТА</div>
+            <div class="proposal-title">КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</div>
+        </div>
+        
+        <div class="greeting">
+            Уважаемый {{ client_name }}!<br><br>
+            Компания "Рога и копыта" рада представить вам выгодное коммерческое предложение. 
+            Мы предлагаем качественные товары по конкурентным ценам с индивидуальным подходом к каждому клиенту.
+        </div>
+        
+        <div class="offer-section">
+            <div class="section-title">Наше предложение</div>
+            
+            <div class="product-card">
+                <div class="product-name">{{ product }}</div>
+                <div class="product-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Цена за единицу:</div>
+                        <div class="detail-value">{{ price }} руб.</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Количество:</div>
+                        <div class="detail-value">{{ qty }} шт.</div>
+                    </div>
+                </div>
+                <div class="price-highlight">
+                    <div class="total-price">Общая стоимость: {{ total }} руб.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="benefits">
+            <div class="section-title">Наши преимущества</div>
+            <ul>
+                <li>Высокое качество продукции</li>
+                <li>Конкурентные цены</li>
+                <li>Быстрая доставка</li>
+                <li>Гарантия на все товары</li>
+                <li>Индивидуальный подход к клиентам</li>
+                <li>Гибкая система скидок</li>
+            </ul>
+        </div>
+        
+        <div class="contact-section">
+            <div class="contact-title">Готовы к сотрудничеству!</div>
+            <div class="contact-info">
+                <strong>ООО "Рога и копыта"</strong><br>
+                Телефон: +7 (495) 123-45-67<br>
+                Email: sales@rogaikopyta.ru<br>
+                Адрес: г. Москва, ул. Примерная, д. 1<br>
+                <br>
+                <em>Ждем вашего ответа и готовы обсудить детали сотрудничества!</em>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>С уважением, команда "Рога и копыта"</p>
+            <p>ИНН: 1234567890 | ОГРН: 1234567890123</p>
+        </div>
+    </div>
+</body>
+</html>
